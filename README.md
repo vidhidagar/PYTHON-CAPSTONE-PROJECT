@@ -1,12 +1,42 @@
-# PYTHON-CAPSTONE-PROJECT
-Student Grade & Performance Analytics SystemA modular, menu-driven Python application designed to manage student records, compute program-specific grades using Object-Oriented Programming (OOP), perform statistical analysis with Pandas and NumPy, and generate visual performance reports.📋 Overview & Core FeaturesThis system processes student academic records across five core subjects (Web_Dev, Python, Maths_and_Stats, CS, and Data_Science) and evaluates performance based on distinct Undergraduate (UG) and Postgraduate (PG) grading criteria.Object-Oriented Student Modeling (models.py): Implements encapsulation, inheritance, and polymorphism via Student, UGStudent, and PGStudent classes, alongside custom exception handling (InvalidStudentDataError, StudentNotFoundError) and recursive grade averaging.Persistent Data Management (storage.py): Handles CSV reading/writing with duplicate ID prevention (using Python sets), JSON summary exports, generator-based record streaming, and lambda-powered sorting.Statistical & Visual Analytics (analysis.py): Cleans datasets using Pandas, calculates descriptive statistics and Pearson correlation ($r$) using NumPy, and generates three high-resolution Seaborn/Matplotlib charts.Interactive CLI (main.py): Provides a validated, menu-driven terminal interface for querying records, adding new students, flagging at-risk learners, and triggering analytics pipelines.🗂️ Project Structurecapstone/
-├── models.py               # Student classes, recursive averaging, and custom exceptions
-├── storage.py              # CSV/JSON I/O, generators, search, and sorting utilities
-├── analysis.py             # Pandas/NumPy analytics and Matplotlib/Seaborn visualization
-├── main.py                 # Interactive CLI menu and input validation entry point
-├── students_data.csv       # Primary student records dataset
-├── students_summary.json   # Exported JSON summary with computed grades & at-risk flags
-└── insights_report.txt     # Auto-generated statistical summary report
-🚀 Setup & InstallationPrerequisitesPython 3.8 or higherDependenciesInstall the required data analysis and visualization libraries via pip:pip install numpy pandas matplotlib seaborn
-Running the ApplicationNavigate to the project directory and run main.py:python main.py
-🖥️ Usage GuideUpon launching main.py, the system loads records from students_data.csv and presents an interactive 7-option menu:View Top 10 Students: Displays the highest-scoring students ranked by overall percentage.Search Student by ID: Performs a case-insensitive lookup (e.g., STU1026) and displays subject-level marks.Add New Student Record: Prompts for validated student details (ID, Name, UG/PG Program, Attendance, and Subject Marks) and saves them to students_data.csv.View Grade Frequency & At-Risk Students: Summarizes grade distribution (O, A, B, C, F) and flags students with < 75% attendance or a failing grade.Run Pandas/NumPy Analytics & Generate Charts: Executes statistical computations, saves insights_report.txt, and outputs three visual charts (Attendance vs. Percentage regression, Subject-wise box plot, and Program-wise grade distribution).Export Summary to JSON: Writes enriched student objects (including computed grades and At_Risk boolean flags) to students_summary.json.Exit: Safely closes the application.🎓 Grading & Risk CriteriaGradeUndergraduate (UG) ThresholdPostgraduate (PG) ThresholdO$\ge 85\%$ (Outstanding)$\ge 85\%$ (Distinction)A$70\% - 84.99\%$$75\% - 84.99\%$B$55\% - 69.99\%$$60\% - 74.99\%$C$40\% - 54.99\%$$50\% - 59.99\%$F$< 40\%$ (Fail)$< 50\%$ (Fail)At-Risk Flag Rule: Any student with an attendance rate strictly below $75.0\%$ OR an overall grade of F is automatically flagged for academic intervention.
+Student Grade & Performance Analytics System (CSE101)
+
+A modular Python application built for Programming for Problem Solving Using Python (CSE101) covering Units 1–4. It processes multi-subject marks and attendance records across Undergraduate (UG) and Postgraduate (PG) students, enforces program-specific grading and validation rules, ranks performance, flags at-risk students, generates summary reports, and produces analytical visualizations.
+
+Project Structure
+
+models.py (Units 2 & 3): Defines the SUBJECTS tuple, custom validation exceptions (StudentDataError, InvalidMarksError, InvalidAttendanceError), recursive_nested_average() for nested mark structures, the encapsulated Student base class, and polymorphic UGStudent and PGStudent subclasses.
+
+storage.py (Units 2 & 3): Provides the stream_csv_rows() generator, duplicate-filtering CSV loader (load_students_from_csv()), processed CSV exporter (save_students_to_csv()), JSON summary generator (export_summary_json()), and lambda-based sorting (rank_students()).
+
+analysis.py (Unit 4): Runs the Pandas data cleaning pipeline, computes NumPy statistics and Pearson correlation (r), groups performance by program, flags at-risk students, writes insights_summary.txt, and saves four charts (chart1_scatter_corr.png, chart2_subject_boxplot.png, chart3_toppers_bar.png, and chart4_dist_heatmap.png).
+
+main.py (Unit 1): Provides the interactive menu-driven CLI with input validation (get_valid_float()), formatted table output (display_student_table()), student registration (add_new_student_cli()), search, analytics execution, and report exporting.
+
+Key Capabilities & Outputs
+
+Dataset & Grading: Evaluates 75 student records (44 UG, 31 PG) across Web_Dev, Python, Maths_and_Stats, CS, and Data_Science, applying program-specific minimum marks and grade thresholds.
+
+At-Risk Identification: Flags students with attendance below 75.0% or aggregate percentage below 50.0% for academic support.
+
+Generated Artifacts:
+
+processed_students_grades.csv — Cleaned records with totals, percentages, and computed grades.
+
+performance_summary.json — Cohort counts, grade frequency distribution, and top performers.
+
+insights_summary.txt — Statistical summary, program averages, subject diagnostics, and at-risk overview.
+
+Four Matplotlib/Seaborn charts covering attendance vs. score correlation, subject score distributions, top-10 leaderboard, and score distribution with subject correlations.
+
+How to Run
+
+Place students_data.csv in the project directory alongside models.py, storage.py, analysis.py, and main.py.
+
+Ensure numpy, pandas, matplotlib, and seaborn are installed.
+
+Run the application:
+
+python main.py
+
+
+Use the interactive menu (1–6, 0 to exit) to view rankings, search student IDs, add validated records, inspect at-risk students, run analytics/charts, or export CSV and JSON reports.
